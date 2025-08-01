@@ -1,7 +1,7 @@
 from cryptography.fernet import Fernet
 import base64
 import os
-
+## gAAAAABojAR50aaKY_sadIqY0i9225TqvNYjehuZpIiyynP9S3EGleaYQORrwm4dv5R2FIJZE6b7WyOb56Fz6TFuZkeC3qj8mE9WurNzDMvsYLdZl2rAp9PEQYk6tepWlYWdzxod8A4-
 def gerar_chave():
     """Gera uma chave de criptografia e a salva em um arquivo"""
     chave = Fernet.generate_key()
@@ -41,7 +41,7 @@ def main():
         mensagem = input("Digite a mensagem para criptografar: ")
         mensagem_criptografada = criptografar_mensagem(mensagem, chave)
         print(f"Mensagem criptografada: {mensagem_criptografada.decode()}")
-        
+
         # Opção para salvar em arquivo
         salvar = input("Deseja salvar em um arquivo? (s/n): ").lower()
         if salvar == 's':
@@ -59,7 +59,7 @@ def main():
             nome_arquivo = input("Nome do arquivo: ")
             with open(nome_arquivo, "rb") as arquivo:
                 mensagem_criptografada = arquivo.read()
-        
+
         try:
             mensagem_original = descriptografar_mensagem(mensagem_criptografada, chave)
             print(f"Mensagem descriptografada: {mensagem_original}")
